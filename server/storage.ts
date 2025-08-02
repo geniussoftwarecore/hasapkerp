@@ -78,8 +78,6 @@ export class DatabaseStorage implements IStorage {
 
   // Customer operations
   async getCustomers(search?: string, status?: string): Promise<Customer[]> {
-    let query = db.select().from(customers);
-    
     const conditions = [];
     if (search) {
       conditions.push(
@@ -90,6 +88,7 @@ export class DatabaseStorage implements IStorage {
       conditions.push(eq(customers.status, status));
     }
     
+    let query = db.select().from(customers);
     if (conditions.length > 0) {
       query = query.where(and(...conditions));
     }
@@ -125,8 +124,6 @@ export class DatabaseStorage implements IStorage {
 
   // Product operations
   async getProducts(search?: string, category?: string): Promise<Product[]> {
-    let query = db.select().from(products);
-    
     const conditions = [];
     if (search) {
       conditions.push(
@@ -137,6 +134,7 @@ export class DatabaseStorage implements IStorage {
       conditions.push(eq(products.category, category));
     }
     
+    let query = db.select().from(products);
     if (conditions.length > 0) {
       query = query.where(and(...conditions));
     }
@@ -172,16 +170,16 @@ export class DatabaseStorage implements IStorage {
 
   // Invoice operations
   async getInvoices(customerId?: string): Promise<InvoiceWithDetails[]> {
-    let query = db
+    let baseQuery = db
       .select()
       .from(invoices)
       .leftJoin(customers, eq(invoices.customerId, customers.id));
     
     if (customerId) {
-      query = query.where(eq(invoices.customerId, customerId));
+      baseQuery = baseQuery.where(eq(invoices.customerId, customerId));
     }
     
-    const invoiceResults = await query.orderBy(desc(invoices.createdAt));
+    const invoiceResults = await baseQuery.orderBy(desc(invoices.createdAt));
     
     const invoicesWithDetails: InvoiceWithDetails[] = [];
     

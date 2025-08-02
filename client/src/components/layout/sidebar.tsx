@@ -17,7 +17,10 @@ const navigation = [
   { name: "إدارة المنتجات", href: "/products", icon: Package },
   { name: "إدارة المخزون", href: "/inventory", icon: Warehouse },
   { name: "المبيعات والفواتير", href: "/sales", icon: FileText },
-  { name: "التقارير والإحصائيات", href: "/reports", icon: TrendingUp },
+  { name: "الموارد البشرية", href: "/hr", icon: UserCog },
+  { name: "الشراء والموردين", href: "/purchasing", icon: Warehouse },
+  { name: "إدارة المشاريع", href: "/projects", icon: TrendingUp },
+  { name: "الدعم الفني", href: "/support", icon: Settings },
 ];
 
 const settingsNavigation = [
@@ -36,9 +39,9 @@ export default function Sidebar() {
             const isActive = location === item.href;
             return (
               <Link key={item.name} href={item.href}>
-                <a
+                <div
                   className={cn(
-                    "group flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors",
+                    "group flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors cursor-pointer",
                     isActive
                       ? "bg-blue-50 text-blue-700"
                       : "text-gray-700 hover:bg-gray-50"
@@ -52,7 +55,7 @@ export default function Sidebar() {
                     size={20}
                   />
                   {item.name}
-                </a>
+                </div>
               </Link>
             );
           })}
@@ -66,9 +69,9 @@ export default function Sidebar() {
                 const isActive = location === item.href;
                 return (
                   <Link key={item.name} href={item.href}>
-                    <a
+                    <div
                       className={cn(
-                        "group flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors",
+                        "group flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors cursor-pointer",
                         isActive
                           ? "bg-blue-50 text-blue-700"
                           : "text-gray-700 hover:bg-gray-50"
@@ -82,7 +85,7 @@ export default function Sidebar() {
                         size={20}
                       />
                       {item.name}
-                    </a>
+                    </div>
                   </Link>
                 );
               })}
